@@ -26,7 +26,9 @@ cd .\ObjectStoreDemo\
 ```
 
 Add the latest version of an ObjectStore library nuget package, the SQLite version in this case:
+``` PS1
 dotnet add package ObjectStore.SQLite
+```
 
 Add using statements to the program.cs file:
 ``` C#
