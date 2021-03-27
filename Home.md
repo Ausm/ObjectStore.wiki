@@ -52,8 +52,9 @@ Add the following method to do the setup:
 ``` C#
 public static void Setup()
 {
-	RelationalObjectStore relationalObjectStore = new RelationalObjectStore("Data Source=Database.db", DataBaseProvider.Instance)
-		.Register<Entity1>();
+	RelationalObjectStore relationalObjectStore = 
+		new RelationalObjectStore("Data Source=Database.db", DataBaseProvider.Instance)
+			.Register<Entity1>();
 	ObjectStoreManager.DefaultObjectStore.RegisterObjectProvider(relationalObjectStore);
 	relationalObjectStore.InitializeDatabase();
 }
