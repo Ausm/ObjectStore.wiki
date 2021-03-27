@@ -69,7 +69,7 @@ public static void Main()
 	Entity1 entity1 = ObjectStoreManager.DefaultObjectStore.CreateObject<Entity1>();
 	entity1.Text = "Hello World";
 	ObjectStoreManager.DefaultObjectStore.GetQueryable<Entity1>().Save();
-	FiddleHelper.WriteTable(ObjectStoreManager.DefaultObjectStore.GetQueryable<Entity1>());
+	IQueryable<Entity1> queryable = ObjectStoreManager.DefaultObjectStore.GetQueryable<Entity1>();
 }
 ```
 
