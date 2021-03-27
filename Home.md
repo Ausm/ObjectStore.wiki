@@ -63,7 +63,7 @@ public static void Setup()
 ```
 this needs to be done once at startup before it is used.
 
-Change the main method to call the Setup method and use the ORMapper.
+Change the main method to call the Setup method and use the ORMapper:
 ``` C#
 public static void Main()
 {
