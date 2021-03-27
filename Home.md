@@ -15,3 +15,61 @@ Both leads you to transmitting product properties that might not have changed th
 The only way for you to prevent this is to query all products and chache them, and ObjectStore is doing that for you.
 ObjectStore lets you define whether the data, the model is created for, should be loaded all at first time they've been touched, or if only the data should be loaded that has been requested by a certain query.
 Also, if you are getting the products name in the order item, and you want it to be readonly and never be updated, you can remove the setter of the property and get a compiler error if you set it accidently instead of an error at runtime.
+
+# How to get started with ObjectStore?
+
+Create a console application with the following commands:
+
+``` PS1
+dotnet new console -n "ObjectStoreDemo"
+cd .\ObjectStoreDemo\
+```
+
+Add the latest version of an ObjectStore library nuget package, the SQLite version in this case:
+dotnet add package ObjectStore.SQLite
+
+Add using statements to the program.cs file:
+``` C#
+using ObjectStore;
+using ObjectStore.OrMapping;
+using ObjectStore.Sqlite;
+```
+
+Add an Entity class:
+``` C#
+[Table("Entity1")]
+public abstract class Entity1
+{
+    [Mapping(FieldName="EntityId"), IsPrimaryKey]
+    public abstract int Id { get; }
+
+    [Mapping(FieldName = "TextField")]
+    public abstract string Text { get; set; }
+}
+```
+
+Add the following method to do the setup:
+``` C#
+public static void Setup()
+{
+	RelationalObjectStore relationalObjectStore = new RelationalObjectStore("Data Source=Database.db", DataBaseProvider.Instance)
+		.Register<Entity1>();
+	ObjectStoreManager.DefaultObjectStore.RegisterObjectProvider(relationalObjectStore);
+	relationalObjectStore.InitializeDatabase();
+}
+```
+this needs to be done once at startup before it is used.
+
+Change the main method to call the Setup method and use the ORMapper.
+``` C#
+public static void Main()
+{
+	Setup();
+	Entity1 entity1 = ObjectStoreManager.DefaultObjectStore.CreateObject<Entity1>();
+	entity1.Text = "Hello World";
+	ObjectStoreManager.DefaultObjectStore.GetQueryable<Entity1>().Save();
+	FiddleHelper.WriteTable(ObjectStoreManager.DefaultObjectStore.GetQueryable<Entity1>());
+}
+```
+
+Try it: [.Net 5](https://dotnetfiddle.net/8QITgC)
