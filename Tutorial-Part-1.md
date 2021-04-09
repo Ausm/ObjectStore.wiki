@@ -1,21 +1,22 @@
-# Objective
+# Tutorial Part 1 - Inserting and Querying a single Customer record
+## Objective
 In the following tutorial we will create an example that is initializing a SQLite database, inserts a Customer into it and query it afterwards.
 
-# Steps
-## Create application
+## Steps
+### Create application
 Create a console application with the following commands:
 ``` PS1
 dotnet new console -n "ObjectStoreDemo"
 cd .\ObjectStoreDemo\
 ```
 
-## Add Nuget package
+### Add Nuget package
 Add the latest version of an ObjectStore library nuget package, the SQLite version in this case:
 ``` PS1
 dotnet add package ObjectStore.SQLite
 ```
 
-## Using statements
+### Using statements
 Add using statements to the program.cs file:
 ``` C#
 using System.Linq;
@@ -24,7 +25,7 @@ using ObjectStore.OrMapping;
 using ObjectStore.Sqlite;
 ```
 
-## Entity class
+### Entity class
 Add a Customer entity class:
 ``` C#
 [Table("Customer")]
@@ -53,7 +54,7 @@ public abstract class Customer
 }
 ```
 
-## Setup method
+### Setup method
 Add the following method to do the setup:
 ``` C#
 public static void Setup()
@@ -67,7 +68,7 @@ public static void Setup()
 ```
 this needs to be done once at startup before it is used.
 
-## Main method
+### Main method
 Change the main method to call the Setup method and use the ORMapper:
 ``` C#
 public static void Main()
@@ -85,5 +86,5 @@ public static void Main()
 }
 ```
 
-# Full example
+## Full example
 Checkout the full example [here](https://dotnetfiddle.net/Rj5eOL).
