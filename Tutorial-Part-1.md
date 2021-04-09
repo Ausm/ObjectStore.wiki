@@ -31,7 +31,7 @@ Add a Customer entity class:
 [Table("Customer")]
 public abstract class Customer
 {
-    [Mapping(FieldName="EntityId"), IsPrimaryKey]
+    [Mapping(FieldName="Id"), IsPrimaryKey]
     public abstract int Id { get; }
 
     [Mapping(FieldName = "Name")]
