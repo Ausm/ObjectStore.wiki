@@ -1,4 +1,4 @@
-# Tutorial Part 1 - Inserting and Querying a single Customer record
+# Inserting and Querying a single Customer record
 ## Objective
 In the following tutorial we will create an example that is initializing a SQLite database, inserts a Customer into it and query it afterwards.
 
