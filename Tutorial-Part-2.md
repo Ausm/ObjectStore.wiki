@@ -17,7 +17,7 @@ public abstract class Country
     public abstract string Name { get; set; }
 }
 ```
-The `LoadBehavior.OnFirstAccessFullLoad` parameter in the Table attribute tells the OR mapper to load all countries the first time anything is requested from this entity and reuse the result. A second load of that data from the database only occurs when `.ForceLoad()` is used.
+The `LoadBehavior.OnFirstAccessFullLoad` parameter in the Table attribute tells the OR mapper to load all countries the first time anything is requested from this entity and reuse the result. A second load of that data from the database will only occur when `.ForceLoad()` is used.
 
 ### Register entity
 Change the setup method to register the Country entity too, as shown here:
