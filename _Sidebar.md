@@ -5,3 +5,4 @@
 **Tutorial**
 
 1. [Inserting and Querying a single Customer record](https://github.com/Ausm/ObjectStore/wiki/Tutorial-Part-1)
+1. [Replace the Country member with a Reference](https://github.com/Ausm/ObjectStore/wiki/Tutorial-Part-2)
