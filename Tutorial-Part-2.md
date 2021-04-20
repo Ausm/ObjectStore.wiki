@@ -1,6 +1,6 @@
 # Replace the Country member with a reference to a Country entity
 ## Objective
-In the following tutorial we take the result of Part 1 and improve it.
+In the following tutorial we take the result of [Part 1](https://github.com/Ausm/ObjectStore/wiki/Tutorial-Part-1) and improve it.
 We will add a Country reference to our Customer entity in order to prevent redundant country names.
 
 ## Steps
